@@ -1,0 +1,21 @@
+{
+  "types": {
+    "type": "text",
+    "category": "text",
+    "layer": "text",
+    "status": "text",
+    "date": "date",
+    "created": "datetime",
+    "next_review": "date",
+    "period_start": "date",
+    "period_end": "date",
+    "source_date": "date",
+    "domain": "multitext",
+    "project": "text",
+    "source": "text",
+    "author": "text",
+    "url": "text",
+    "aliases": "aliases",
+    "tags": "tags"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "collapse-filter": true,
+  "search": "-path:01-Daily -path:_Templates -path:90-Maps/Bases -file:CLAUDE -file:LICENSE",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:02-Direction",
+      "color": {
+        "a": 1,
+        "rgb": 15026253
+      }
+    },
+    {
+      "query": "path:03-Projects",
+      "color": {
+        "a": 1,
+        "rgb": 16214805
+      }
+    },
+    {
+      "query": "path:04-Areas",
+      "color": {
+        "a": 1,
+        "rgb": 16762173
+      }
+    },
+    {
+      "query": "path:06-Thoughts",
+      "color": {
+        "a": 1,
+        "rgb": 3187820
+      }
+    },
+    {
+      "query": "path:07-Practices",
+      "color": {
+        "a": 1,
+        "rgb": 1222036
+      }
+    },
+    {
+      "query": "path:10-Sources",
+      "color": {
+        "a": 1,
+        "rgb": 37119
+      }
+    },
+    {
+      "query": "path:20-Knowledge",
+      "color": {
+        "a": 1,
+        "rgb": 4088797
+      }
+    },
+    {
+      "query": "path:60-Questions",
+      "color": {
+        "a": 1,
+        "rgb": 9326278
+      }
+    },
+    {
+      "query": "path:05-Reviews",
+      "color": {
+        "a": 1,
+        "rgb": 14041247
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1.737944478642269,
+  "close": false
+}

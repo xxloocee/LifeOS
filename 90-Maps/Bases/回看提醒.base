@@ -1,0 +1,79 @@
+filters:
+  and:
+    - '!file.inFolder("_Templates")'
+    - '!file.inFolder("_Examples")'
+    - '!file.inFolder("90-Maps")'
+    - file.ext == "md"
+    - type != "map"
+    - status != "done"
+    - status != "dropped"
+    - status != "keep"
+    - status != "abandoned"
+    - status != "archived"
+properties:
+  file.name:
+    displayName: 笔记
+  type:
+    displayName: 类型
+  status:
+    displayName: 状态
+  next_review:
+    displayName: 回看日期
+  domain:
+    displayName: 领域
+views:
+  - type: table
+    name: 今日到期
+    filters:
+      and:
+        - "!next_review.isEmpty()"
+        - next_review <= today()
+    order:
+      - file.name
+      - type
+      - status
+      - next_review
+      - domain
+    sort:
+      - property: next_review
+        direction: ASC
+  - type: table
+    name: 回看日程
+    filters:
+      and:
+        - "!next_review.isEmpty()"
+    order:
+      - next_review
+      - file.name
+      - type
+      - status
+      - domain
+    sort:
+      - property: next_review
+        direction: ASC
+  - type: table
+    name: 待复习与待回看
+    filters:
+      and:
+        - status == "needs-review"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - next_review
+      - domain
+  - type: table
+    name: 等待条件
+    filters:
+      and:
+        - status == "waiting"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - next_review
+      - domain

@@ -1,0 +1,90 @@
+filters:
+  and:
+    - '!file.inFolder("_Templates")'
+    - '!file.inFolder("_Examples")'
+    - file.ext == "md"
+    - type == "area" || type == "project" || type == "practice"
+properties:
+  file.name:
+    displayName: 笔记
+  layer:
+    displayName: 层次
+  status:
+    displayName: 状态
+  domain:
+    displayName: 领域
+  project:
+    displayName: 项目
+  next_review:
+    displayName: 回看日期
+views:
+  - type: table
+    name: 活跃领域
+    filters:
+      and:
+        - type == "area"
+        - status == "active"
+    groupBy:
+      property: layer
+      direction: ASC
+    order:
+      - file.name
+      - layer
+      - next_review
+  - type: table
+    name: 暂停与归档领域
+    filters:
+      and:
+        - type == "area"
+        - status == "paused" || status == "archived"
+    order:
+      - file.name
+      - layer
+      - status
+  - type: table
+    name: 进行中项目
+    filters:
+      and:
+        - type == "project"
+        - status == "active"
+    order:
+      - file.name
+      - layer
+      - domain
+      - next_review
+  - type: table
+    name: 计划与等待项目
+    filters:
+      and:
+        - type == "project"
+        - status == "planned" || status == "waiting" || status == "paused"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - layer
+      - domain
+      - next_review
+  - type: table
+    name: 已结束项目
+    filters:
+      and:
+        - type == "project"
+        - status == "done" || status == "abandoned"
+    order:
+      - file.name
+      - status
+      - domain
+  - type: table
+    name: 实践进行中
+    filters:
+      and:
+        - type == "practice"
+        - status == "active" || status == "waiting"
+    order:
+      - file.name
+      - date
+      - status
+      - project
+      - next_review

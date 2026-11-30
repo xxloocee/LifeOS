@@ -1,0 +1,53 @@
+filters:
+  and:
+    - '!file.inFolder("_Templates")'
+    - '!file.inFolder("_Examples")'
+    - file.ext == "md"
+    - type == "knowledge"
+properties:
+  file.name:
+    displayName: 笔记
+  category:
+    displayName: 子类
+  status:
+    displayName: 状态
+  next_review:
+    displayName: 复习日期
+  domain:
+    displayName: 领域
+  source:
+    displayName: 来源
+views:
+  - type: table
+    name: 全部知识
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - category
+      - status
+      - next_review
+      - domain
+  - type: table
+    name: 待复习
+    filters:
+      or:
+        - status == "needs-review"
+        - and:
+            - "!next_review.isEmpty()"
+            - next_review <= today()
+    order:
+      - file.name
+      - category
+      - next_review
+      - source
+    sort:
+      - property: next_review
+        direction: ASC
+  - type: cards
+    name: 卡片浏览
+    order:
+      - file.name
+      - category
+      - status

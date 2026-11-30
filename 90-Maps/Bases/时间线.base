@@ -1,0 +1,110 @@
+filters:
+  and:
+    - '!file.inFolder("_Templates")'
+    - '!file.inFolder("_Examples")'
+    - '!file.inFolder("90-Maps")'
+    - file.ext == "md"
+    - type != "map"
+    - "!date.isEmpty()"
+properties:
+  file.name:
+    displayName: 笔记
+  type:
+    displayName: 类型
+  status:
+    displayName: 状态
+  date:
+    displayName: 日期
+  domain:
+    displayName: 领域
+views:
+  - type: table
+    name: 全部记录
+    order:
+      - date
+      - file.name
+      - type
+      - status
+      - domain
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: 每日记录
+    filters:
+      and:
+        - type == "daily"
+    order:
+      - date
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: 个人思考
+    filters:
+      and:
+        - type == "thought"
+    order:
+      - date
+      - file.name
+      - status
+      - next_review
+      - domain
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: 思考去向
+    filters:
+      and:
+        - type == "thought"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - date
+      - next_review
+      - domain
+  - type: table
+    name: 探索实践
+    filters:
+      and:
+        - type == "practice"
+    order:
+      - date
+      - file.name
+      - status
+      - project
+      - next_review
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: 外部来源
+    filters:
+      and:
+        - type == "source"
+    order:
+      - date
+      - file.name
+      - author
+      - source_date
+      - status
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: 复盘
+    filters:
+      and:
+        - type == "review"
+    order:
+      - date
+      - file.name
+      - period_start
+      - period_end
+    sort:
+      - property: date
+        direction: DESC
